@@ -1,0 +1,14 @@
+[Unit]
+Description=payments-backend (the "other team's server", inside the backend namespace)
+Requires=netlab-netns.service
+After=netlab-netns.service
+
+[Service]
+# ip netns exec needs root; in real life this would be a separate host.
+ExecStart=/usr/sbin/ip netns exec backend /usr/bin/python3 -u /opt/netlab/backend.py
+Restart=on-failure
+RestartSec=2
+SyslogIdentifier=payments-backend
+
+[Install]
+WantedBy=multi-user.target

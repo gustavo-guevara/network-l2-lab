@@ -1,0 +1,11 @@
+[Unit]
+Description=network-l2-lab: backend network namespace (10.50.0.2) and veth cable
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/netlab/netns-up.sh
+
+[Install]
+WantedBy=multi-user.target

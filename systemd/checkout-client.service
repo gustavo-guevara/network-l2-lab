@@ -1,0 +1,15 @@
+[Unit]
+Description=checkout-client (our app: calls payments.internal over the network)
+After=payments-backend.service
+
+[Service]
+User=netlab
+ExecStart=/usr/bin/python3 -u /opt/netlab/client.py
+# Max open files (sockets count as files). Low on purpose so INC-04 shows up in seconds.
+LimitNOFILE=256
+Restart=always
+RestartSec=2
+SyslogIdentifier=checkout-client
+
+[Install]
+WantedBy=multi-user.target
